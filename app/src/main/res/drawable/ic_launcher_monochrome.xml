@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Single-color skyline outline for Android 13+ themed icons -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34.5,60.0 L34.5,48.5 Q34.5,45.5 37.5,45.5 L42.5,45.5 Q44.5,45.5 44.5,47.5 L44.5,54.5
+                          M42.5,44.5 L42.5,35.5 Q42.5,32.5 45.5,32.5 L50.5,32.5 Q53.5,32.5 53.5,35.5 L53.5,46.5 L56.5,46.5 Q58.5,46.5 58.5,48.5 L58.5,53.5
+                          M56.5,45 L56.5,41.5 Q56.5,38.5 59.5,38.5 L64.5,38.5 Q67.5,38.5 67.5,41.5 L67.5,48.5
+                          M65,56.0 L65,51 Q65,48.5 67.5,48.5 L71,48.5 Q73.5,48.5 73.5,51 L73.5,60.0"
+        android:strokeWidth="2.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Single-color pulse wave -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M28.5,63.5
+            L38.8,63.5
+            L41.8,59.0
+            L45.0,67.2
+            L49.2,51.0
+            L53.6,72.5
+            L57.2,58.0
+            L60.2,66.2
+            L62.8,63.5
+            L79.5,63.5"
+        android:strokeWidth="2.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

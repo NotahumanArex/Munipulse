@@ -1,281 +1,353 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    fragment_feed.xml
-    Matches the HTML mockup:
-    - Toolbar: location + app name (left) | trending + settings + nearby icons (right)
-    - RecyclerView feed in middle
-    - Bottom nav with FAB raised in center (between map and bell)
--->
-
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/feed_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F2F4F7">
+    android:background="#EEF1F6">
 
     <!-- ══════════════════════════════════
-         AppBar / Toolbar
+         Strict Vertical Stack: Header strictly above Feed!
+         Posts can NEVER overlap or draw on top of the upper bar.
          ══════════════════════════════════ -->
-    <com.google.android.material.appbar.AppBarLayout
-        android:id="@+id/app_bar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="#FFFFFF"
-        android:elevation="2dp"
-        app:liftOnScroll="true">
-
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="#FFFFFF"
-            app:contentInsetStart="0dp"
-            app:contentInsetEnd="0dp">
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:paddingStart="12dp"
-                android:paddingEnd="4dp">
-
-                <!-- Left: 📍 location + app name stacked -->
-                <LinearLayout
-                    android:id="@+id/layout_title"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginEnd="8dp"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/layout_actions"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent">
-
-                    <TextView
-                        android:id="@+id/tv_location"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/location_default"
-                        android:textColor="#888888"
-                        android:textSize="11sp"
-                        android:maxLines="1"
-                        android:ellipsize="end"
-                        android:drawablePadding="2dp" />
-
-                    <TextView
-                        android:id="@+id/tv_toolbar_title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/app_name"
-                        android:textColor="#1A1A1A"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        android:maxLines="1"
-                        android:ellipsize="end" />
-
-                </LinearLayout>
-
-                <!-- Right: trending | settings | nearby — always visible, flex-shrink:0 -->
-                <LinearLayout
-                    android:id="@+id/layout_actions"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent">
-
-                    <ImageButton
-                        android:id="@+id/btn_trending"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="@string/trending"
-                        android:src="@drawable/ic_trending"
-                        app:tint="#555555" />
-
-                    <ImageButton
-                        android:id="@+id/btn_settings"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="@string/settings"
-                        android:src="@drawable/ic_settings"
-                        app:tint="#555555" />
-
-                    <ImageButton
-                        android:id="@+id/btn_profile"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="@string/nearby"
-                        android:src="@drawable/ic_nearby"
-                        app:tint="#555555" />
-
-                </LinearLayout>
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-        </com.google.android.material.appbar.MaterialToolbar>
-
-    </com.google.android.material.appbar.AppBarLayout>
-
-    <!-- ══════════════════════════════════
-         Feed (Swipe-to-refresh + RecyclerView)
-         ══════════════════════════════════ -->
-    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-        android:id="@+id/swipe_refresh"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        android:orientation="vertical">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recycler_feed"
+        <!-- Navy Gradient Header (exact Settings button) -->
+        <LinearLayout
+            android:id="@+id/app_bar"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:paddingTop="8dp"
-            android:paddingBottom="88dp"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:listitem="@layout/item_feed_post" />
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_hero_header"
+            android:elevation="4dp"
+            android:orientation="vertical">
 
-    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:background="@android:color/transparent"
+                app:contentInsetEnd="0dp"
+                app:contentInsetStart="0dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="14dp">
+
+                    <ImageView
+                        android:id="@+id/iv_brand_logo"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/ic_munipulse_logo_light"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <LinearLayout
+                        android:id="@+id/layout_title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="8dp"
+                        android:orientation="vertical"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/layout_actions"
+                        app:layout_constraintStart_toEndOf="@id/iv_brand_logo"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <TextView
+                            android:id="@+id/tv_toolbar_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="sans-serif-medium"
+                            android:letterSpacing="-0.01"
+                            android:maxLines="1"
+                            android:text="@string/app_name"
+                            android:textColor="@android:color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_location"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="Community feed"
+                            android:textColor="@color/hero_subtitle"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layout_actions"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <ImageButton
+                            android:id="@+id/btn_settings"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_toolbar_icon_pill"
+                            android:contentDescription="@string/settings"
+                            android:foreground="?attr/selectableItemBackgroundBorderless"
+                            android:padding="9dp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_settings"
+                            app:tint="@android:color/white" />
+                    </LinearLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.appbar.MaterialToolbar>
+        </LinearLayout>
+
+        <!-- Feed Container strictly BELOW app_bar and clipped cleanly at its edge -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="true"
+            android:clipToPadding="true">
+
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                android:id="@+id/swipe_refresh"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recycler_feed"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="124dp"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:listitem="@layout/item_feed_post" />
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+            <!-- Friendly Empty State -->
+            <LinearLayout
+                android:id="@+id/layout_feed_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingHorizontal="36dp"
+                android:paddingBottom="72dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="68dp"
+                    android:layout_height="68dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/ic_munipulse_logo" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="No neighborhood reports yet"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:lineSpacingMultiplier="1.35"
+                    android:text="Spot a pothole, broken light, or leak? Tap the + button below to share your first report."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13.5sp" />
+            </LinearLayout>
+
+            <!-- Initial Loading Indicator -->
+            <ProgressBar
+                android:id="@+id/progress_feed_loading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginBottom="40dp"
+                android:indeterminateTint="@color/mp_orange"
+                android:visibility="visible" />
+        </FrameLayout>
+    </LinearLayout>
 
     <!-- ══════════════════════════════════
-         Bottom bar container:
-         BottomNavigationView + FAB raised in center
-         (matches mockup: Home | Map | [FAB+] | Bell | Profile)
+         Bottom Navigation Bar (Exact 5-Slot Layout)
+         Feed | Map | [FAB +] | Messages | Profile
          ══════════════════════════════════ -->
-
-    <!-- White bottom bar background panel -->
-    <FrameLayout
+    <LinearLayout
+        android:id="@+id/bottom_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="#FFFFFF"
-        app:elevation="8dp">
+        android:background="@color/bg_card"
+        android:elevation="6dp"
+        android:orientation="vertical">
 
-        <!-- Nav items: arranged with space in the middle for the FAB -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#E3E8F0" />
+
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:orientation="horizontal"
+            android:layout_height="62dp"
             android:gravity="center_vertical"
-            android:paddingBottom="4dp">
+            android:orientation="horizontal"
+            android:paddingHorizontal="4dp">
 
-            <!-- Home -->
+            <!-- 1. Feed -->
             <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:gravity="center"
                 android:id="@+id/nav_home"
-                android:background="?attr/selectableItemBackgroundBorderless">
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:src="@drawable/ic_home"
-                    app:tint="#1565C0" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/nav_feed"
-                    android:textSize="10sp"
-                    android:textColor="#1565C0" />
-            </LinearLayout>
-
-            <!-- Map -->
-            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:orientation="vertical"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:gravity="center"
-                android:id="@+id/nav_map"
-                android:background="?attr/selectableItemBackgroundBorderless">
+                android:orientation="vertical">
+
                 <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:src="@drawable/ic_map_work_location"
-                    app:tint="#888888" />
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:contentDescription="@string/nav_feed"
+                    android:src="@drawable/ic_home"
+                    app:tint="@color/nav_active" />
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/nav_map_work"
+                    android:layout_marginTop="3dp"
+                    android:text="@string/nav_feed"
+                    android:textColor="@color/nav_active"
                     android:textSize="10sp"
-                    android:textColor="#888888" />
+                    android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Empty center slot — FAB sits here via CoordinatorLayout -->
+            <!-- 2. Map -->
+            <LinearLayout
+                android:id="@+id/nav_map"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:contentDescription="@string/nav_map_work"
+                    android:src="@drawable/ic_map_work_location"
+                    app:tint="@color/nav_inactive" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="@string/nav_map_work"
+                    android:textColor="@color/nav_inactive"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- 3. Center slot reserved for raised FAB -->
             <View
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1" />
 
-            <!-- message-->
+            <!-- 4. Messages -->
             <LinearLayout
+                android:id="@+id/btn_messaging"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:orientation="vertical"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:gravity="center"
-                android:id="@+id/btn_messaging"
-                android:background="?attr/selectableItemBackgroundBorderless">
+                android:orientation="vertical">
+
                 <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:contentDescription="@string/nav_alerts"
                     android:src="@drawable/ic_notifications"
-                    app:tint="#888888" />
+                    app:tint="@color/nav_inactive" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
                     android:text="@string/nav_alerts"
-                    android:textColor="#888888"
+                    android:textColor="@color/nav_inactive"
                     android:textSize="10sp" />
             </LinearLayout>
 
-            <!-- Profile -->
+            <!-- 5. Profile -->
             <LinearLayout
+                android:id="@+id/nav_profile"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:orientation="vertical"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:gravity="center"
-                android:id="@+id/nav_profile"
-                android:background="?attr/selectableItemBackgroundBorderless">
+                android:orientation="vertical">
+
                 <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:contentDescription="@string/nav_profile"
                     android:src="@drawable/ic_account_circle"
-                    app:tint="#888888" />
+                    app:tint="@color/nav_inactive" />
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
                     android:text="@string/nav_profile"
-                    android:textSize="10sp"
-                    android:textColor="#888888" />
+                    android:textColor="@color/nav_inactive"
+                    android:textSize="10sp" />
             </LinearLayout>
-
         </LinearLayout>
+    </LinearLayout>
 
+    <!-- Raised Center FAB anchored cleanly above bottom bar (always on top) -->
+    <FrameLayout
+        android:id="@+id/fab_post_wrapper"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="@drawable/bg_fab_halo"
+        android:elevation="16dp"
+        android:padding="4dp"
+        app:layout_anchor="@id/bottom_bar"
+        app:layout_anchorGravity="top|center_horizontal">
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_post"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:contentDescription="@string/post_issue"
+            android:src="@drawable/ic_add"
+            app:backgroundTint="@color/mp_orange"
+            app:elevation="0dp"
+            app:fabCustomSize="54dp"
+            app:maxImageSize="26dp"
+            app:tint="@android:color/white" />
     </FrameLayout>
-
-    <!-- FAB raised above center of bottom bar -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fab_post"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="20dp"
-        android:contentDescription="@string/post_issue"
-        android:src="@drawable/ic_add"
-        app:backgroundTint="#1565C0"
-        app:elevation="6dp"
-        app:fabSize="normal"
-        app:tint="@android:color/white" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

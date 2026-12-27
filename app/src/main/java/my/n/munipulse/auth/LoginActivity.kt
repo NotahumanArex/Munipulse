@@ -1,13 +1,18 @@
 package com.munipulse.app.ui.auth
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.CheckBox
 import android.widget.TextView
 import android.widget.Toast
 
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -18,6 +23,7 @@ import kotlinx.coroutines.launch
 import my.n.munipulse.MainActivity
 import my.n.munipulse.R
 import my.n.munipulse.auth.AuthState
+import my.n.munipulse.auth.PhoneLoginActivity
 import my.n.munipulse.auth.RegisterActivity
 
 class LoginActivity : AppCompatActivity() {
@@ -32,21 +38,45 @@ class LoginActivity : AppCompatActivity() {
         // Make sure this matches your XML file name (e.g., activity_login.xml)
         setContentView(R.layout.activity_login)
 
+        val contentRoot = findViewById<View>(android.R.id.content)
+        ViewCompat.setOnApplyWindowInsetsListener(contentRoot) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
+            v.updatePadding(top = bars.top, bottom = bars.bottom)
+            insets
+        }
+
 
         // 1. Link your XML views using your exact IDs
         val emailEditText = findViewById<TextInputEditText>(R.id.et_email)
         val passwordEditText = findViewById<TextInputEditText>(R.id.et_password)
         val loginButton = findViewById<MaterialButton>(R.id.btn_login)
         val googleButton = findViewById<MaterialButton>(R.id.btn_google)
-        val githubButton = findViewById<MaterialButton>(R.id.btn_github)
+        val phoneButton = findViewById<MaterialButton>(R.id.btn_phone)
         val signUpText = findViewById<TextView>(R.id.tv_go_signup)
         val forgotPasswordText = findViewById<TextView>(R.id.tv_forgot)
         val rememberMeCheck = findViewById<CheckBox>(R.id.cb_remember)
         val adminLoginText = findViewById<TextView>(R.id.btn_admin_login)
 
-        signUpText.setOnClickListener {
-            val intent = Intent(this, RegisterActivity::class.java)
-            startActivity(intent)
+        // Restore Remember Me preference and saved email (never store passwords in plain text)
+        val authPrefs = getSharedPreferences(PREFS_AUTH, Context.MODE_PRIVATE)
+        val shouldRemember = authPrefs.getBoolean(KEY_REMEMBER_ME, false)
+        rememberMeCheck.isChecked = shouldRemember
+        if (shouldRemember) {
+            val savedEmail = authPrefs.getString(KEY_SAVED_EMAIL, "").orEmpty()
+            emailEditText.setText(savedEmail)
+            emailEditText.setSelection(savedEmail.length)
+            if (savedEmail.isNotEmpty()) {
+                passwordEditText.requestFocus()
+            }
+        }
+
+        rememberMeCheck.setOnCheckedChangeListener { _, isChecked ->
+            if (!isChecked) {
+                authPrefs.edit()
+                    .putBoolean(KEY_REMEMBER_ME, false)
+                    .remove(KEY_SAVED_EMAIL)
+                    .apply()
+            }
         }
 
         // 2. Handle Button Clicks
@@ -57,14 +87,16 @@ class LoginActivity : AppCompatActivity() {
         }
 
         signUpText.setOnClickListener {
-            // Navigate to your Register Activity
-             val intent = Intent(this, RegisterActivity::class.java)
-             startActivity(intent)
+            startActivity(Intent(this, RegisterActivity::class.java))
         }
 
         googleButton.setOnClickListener {
             // TODO: Trigger Google Sign-In intent
             Toast.makeText(this, "Google Sign-In clicked", Toast.LENGTH_SHORT).show()
+        }
+
+        phoneButton.setOnClickListener {
+            startActivity(Intent(this, PhoneLoginActivity::class.java))
         }
 
         forgotPasswordText.setOnClickListener {
@@ -94,14 +126,26 @@ class LoginActivity : AppCompatActivity() {
                             loginButton.text = "Success!"
                             viewModel.clearError()
 
+                            // Persist or clear email based on Remember Me state
+                            if (rememberMeCheck.isChecked) {
+                                authPrefs.edit()
+                                    .putBoolean(KEY_REMEMBER_ME, true)
+                                    .putString(KEY_SAVED_EMAIL, emailEditText.text?.toString()?.trim().orEmpty())
+                                    .apply()
+                            } else {
+                                authPrefs.edit()
+                                    .putBoolean(KEY_REMEMBER_ME, false)
+                                    .remove(KEY_SAVED_EMAIL)
+                                    .apply()
+                            }
+
                             Toast.makeText(this@LoginActivity, "Welcome back!", Toast.LENGTH_SHORT).show()
 
                             // 2. Navigate to the Main Dashboard!
                             val intent = Intent(this@LoginActivity, MainActivity::class.java)
                             startActivity(intent)
 
-                            // VERY IMPORTANT: Call finish() so the user can't press the
-                            // Android "Back" button to return to the Login screen!
+
                             finish()
                         }
                         is AuthState.Error -> {
@@ -118,5 +162,11 @@ class LoginActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    companion object {
+        private const val PREFS_AUTH = "munipulse_auth_prefs"
+        private const val KEY_REMEMBER_ME = "remember_me"
+        private const val KEY_SAVED_EMAIL = "saved_email"
     }
 }

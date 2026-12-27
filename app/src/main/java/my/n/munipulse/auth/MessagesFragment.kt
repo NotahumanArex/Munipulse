@@ -6,6 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.Toast
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import com.google.android.material.tabs.TabLayout
 import my.n.munipulse.R
@@ -21,6 +24,18 @@ class MessagesFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // Apply system bar insets cleanly so toolbar & list never overlap system chrome
+        val appBar = view.findViewById<View>(R.id.app_bar_messages)
+        val recycler = view.findViewById<View>(R.id.recycler_threads)
+        val baseAppBarTop = appBar.paddingTop
+        val baseRecyclerBottom = recycler.paddingBottom
+        ViewCompat.setOnApplyWindowInsetsListener(view) { _, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            appBar.updatePadding(top = baseAppBarTop + bars.top)
+            recycler.updatePadding(bottom = baseRecyclerBottom + bars.bottom)
+            insets
+        }
 
         // 1. Wire up the Compose Message Button
         val btnCompose = view.findViewById<ImageButton>(R.id.btn_compose)

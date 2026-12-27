@@ -1,150 +1,142 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    item_feed_post.xml
-    ──────────────────
-    RecyclerView item — one issue post card (citizen or official).
-    Used in FeedAdapter.kt / FeedPostViewHolder.kt
-
-    Visibility rules (set in ViewHolder):
-    • iv_post_image    → VISIBLE if post has photo, GONE otherwise
-    • cv_admin_reply   → VISIBLE if adminReply != null, GONE otherwise
-    • chip_status      → always visible; tint based on PostStatus enum
-    • badge_role       → text = "Citizen" | "Official" | "Admin"
--->
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    style="@style/MuniPulse.Card"
+    android:layout_marginStart="14dp"
+    android:layout_marginEnd="14dp"
+    android:layout_marginTop="10dp"
+    android:layout_marginBottom="4dp"
+    android:clickable="true"
     android:focusable="true"
-    android:clickable="true">
+    app:cardBackgroundColor="@color/bg_card"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="3dp"
+    app:cardUseCompatPadding="false"
+    app:rippleColor="#1016243D"
+    app:strokeWidth="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- ── Header: Avatar + Name + Badge + Time ── -->
+        <!-- ── Minimal Author Header ── -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="12dp"
-            android:gravity="center_vertical">
+            android:paddingHorizontal="14dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="10dp">
 
-            <!-- Avatar circle -->
             <TextView
                 android:id="@+id/tv_avatar"
-                android:layout_width="38dp"
-                android:layout_height="38dp"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
                 android:background="@drawable/bg_avatar_user"
                 android:gravity="center"
-                android:textColor="@color/mp_blue"
-                android:textSize="14sp"
+                android:textColor="@android:color/white"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 tools:text="RK" />
 
-            <!-- Name + meta column -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_marginStart="10dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
                 android:orientation="vertical">
 
-                <!-- Name + role badge row -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <TextView
                         android:id="@+id/tv_user_name"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
                         android:textColor="@color/text_primary"
-                        android:textSize="13sp"
+                        android:textSize="13.5sp"
                         android:textStyle="bold"
                         tools:text="Rahul Kulkarni" />
 
-                    <!-- Role badge: Citizen / Official / Admin -->
                     <TextView
                         android:id="@+id/badge_role"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:background="@drawable/bg_badge_citizen"
-                        android:paddingStart="7dp"
-                        android:paddingEnd="7dp"
-                        android:paddingTop="2dp"
-                        android:paddingBottom="2dp"
-                        android:textColor="@color/mp_blue"
-                        android:textSize="9sp"
+                        android:letterSpacing="0.04"
+                        android:paddingHorizontal="6dp"
+                        android:paddingVertical="2dp"
                         android:textAllCaps="true"
-                        android:letterSpacing="0.05"
+                        android:textColor="@color/mp_blue"
+                        android:textSize="8.5sp"
                         android:textStyle="bold"
                         tools:text="Citizen" />
-
                 </LinearLayout>
 
-                <!-- Location · time -->
                 <TextView
                     android:id="@+id/tv_post_meta"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="1dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
-                    tools:text="Kothrud · 2 hrs ago" />
-
+                    tools:text="Kothrud · 2h ago" />
             </LinearLayout>
 
-            <!-- Overflow menu button -->
             <ImageButton
                 android:id="@+id/btn_post_menu"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Post options"
                 android:src="@drawable/ic_more_vert"
                 app:tint="@color/text_secondary" />
-
         </LinearLayout>
 
-        <!-- ── Post image (optional) ── -->
+        <!-- ── Full-bleed Photo (Optional) ── -->
         <ImageView
             android:id="@+id/iv_post_image"
             android:layout_width="match_parent"
-            android:layout_height="320dp"
-            android:scaleType="centerCrop"
-            android:contentDescription="Issue photo"
+            android:layout_height="210dp"
             android:background="@color/bg_page"
+            android:contentDescription="Issue photo"
+            android:scaleType="centerCrop"
             android:visibility="gone"
-            tools:visibility="visible"
-            tools:src="@tools:sample/backgrounds/scenic" />
+            tools:src="@tools:sample/backgrounds/scenic"
+            tools:visibility="visible" />
 
-        <!-- ── Body: Title + Description + Status chip ── -->
+        <!-- ── Minimal Body ── -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:paddingTop="10dp"
-            android:paddingBottom="4dp">
+            android:paddingHorizontal="14dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="6dp">
 
             <TextView
                 android:id="@+id/tv_post_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:maxLines="2"
                 android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold"
                 tools:text="Massive pothole on Paud Road near Signal No. 4" />
 
             <TextView
@@ -152,42 +144,42 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp"
-                android:lineSpacingMultiplier="1.4"
-                android:maxLines="3"
                 android:ellipsize="end"
+                android:lineSpacingMultiplier="1.35"
+                android:maxLines="2"
+                android:textColor="@color/text_secondary"
+                android:textSize="12.5sp"
                 tools:text="This pothole has been here for 3 weeks and 2 bikes have already fallen. Urgent action needed!" />
 
-            <!-- Status chip -->
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_status"
                 android:layout_width="wrap_content"
-                android:layout_height="30dp"
+                android:layout_height="28dp"
                 android:layout_marginTop="8dp"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                app:chipCornerRadius="24dp"
-                app:chipBackgroundColor="@color/mp_yellow_light"
-                app:chipStrokeWidth="0dp"
-                app:rippleColor="@android:color/transparent"
                 android:clickable="false"
                 android:focusable="false"
-                tools:text="⏳ Pending Review" />
-
+                android:textSize="10.5sp"
+                android:textStyle="bold"
+                app:chipBackgroundColor="@color/mp_yellow_light"
+                app:chipCornerRadius="999dp"
+                app:chipStrokeWidth="0dp"
+                app:ensureMinTouchTargetSize="false"
+                app:rippleColor="@android:color/transparent"
+                tools:text="Pending" />
         </LinearLayout>
 
-        <!-- ── Official Admin Reply card (shown when gov responds) ── -->
+        <!-- ── Official Admin Reply ── -->
         <LinearLayout
             android:id="@+id/cv_admin_reply"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_marginEnd="12dp"
+            android:layout_marginHorizontal="14dp"
+            android:layout_marginTop="2dp"
             android:layout_marginBottom="4dp"
             android:background="@drawable/bg_admin_reply"
             android:orientation="vertical"
-            android:padding="10dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="9dp"
             android:visibility="gone"
             tools:visibility="visible">
 
@@ -195,39 +187,38 @@
                 android:id="@+id/tv_admin_reply_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="✅ Official Response"
-                android:textColor="@color/mp_green"
-                android:textSize="10sp"
-                android:textStyle="bold"
                 android:letterSpacing="0.05"
-                android:textAllCaps="true" />
+                android:text="✓ Official Response"
+                android:textAllCaps="true"
+                android:textColor="@color/mp_green"
+                android:textSize="9.5sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tv_admin_reply_text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="3dp"
+                android:lineSpacingMultiplier="1.3"
                 android:textColor="@color/mp_green"
                 android:textSize="12sp"
-                android:lineSpacingMultiplier="1.4"
-                tools:text="Work order raised. Repair team scheduled for 22 Apr. Thank you for reporting." />
-
+                tools:text="Work order raised. Repair team scheduled for tomorrow." />
         </LinearLayout>
 
         <!-- ── Divider ── -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="6dp"
-            android:background="@color/border" />
+            android:layout_marginHorizontal="14dp"
+            android:layout_marginTop="8dp"
+            android:background="#F0F3F8" />
 
-        <!-- ── Action buttons: Like · Comment · Share · Flag ── -->
+        <!-- ── Exact Same 4 Action Buttons ── -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="44dp"
             android:orientation="horizontal"
-            android:paddingStart="4dp"
-            android:paddingEnd="4dp">
+            android:paddingHorizontal="6dp">
 
             <!-- Like -->
             <LinearLayout
@@ -235,29 +226,28 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:orientation="horizontal"
-                android:gravity="center"
-
                 android:background="?attr/selectableItemBackground"
                 android:clickable="true"
-                android:focusable="true">
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <ImageView
                     android:id="@+id/iv_like_icon"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:contentDescription="Like"
                     android:src="@drawable/ic_heart_outline"
-                    app:tint="@color/text_secondary"
-                    android:contentDescription="Like" />
+                    app:tint="@color/text_secondary" />
 
                 <TextView
                     android:id="@+id/tv_like_count"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
                     android:textColor="@color/text_secondary"
-                    android:textSize="11sp"
-                    tools:text="248" />
-
+                    android:textSize="11.5sp"
+                    tools:text="24" />
             </LinearLayout>
 
             <!-- Comment -->
@@ -266,28 +256,27 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:orientation="horizontal"
-                android:gravity="center"
-
                 android:background="?attr/selectableItemBackground"
                 android:clickable="true"
-                android:focusable="true">
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:contentDescription="Comment"
                     android:src="@drawable/ic_comment"
-                    app:tint="@color/text_secondary"
-                    android:contentDescription="Comment" />
+                    app:tint="@color/text_secondary" />
 
                 <TextView
                     android:id="@+id/tv_comment_count"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
                     android:textColor="@color/text_secondary"
-                    android:textSize="11sp"
-                    tools:text="34" />
-
+                    android:textSize="11.5sp"
+                    tools:text="8" />
             </LinearLayout>
 
             <!-- Share -->
@@ -296,60 +285,55 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:orientation="horizontal"
-                android:gravity="center"
-
                 android:background="?attr/selectableItemBackground"
                 android:clickable="true"
-                android:focusable="true">
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <ImageView
                     android:layout_width="16dp"
                     android:layout_height="16dp"
+                    android:contentDescription="Share"
                     android:src="@drawable/ic_share"
-                    app:tint="@color/text_secondary"
-                    android:contentDescription="Share" />
+                    app:tint="@color/text_secondary" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
                     android:text="Share"
                     android:textColor="@color/text_secondary"
-                    android:textSize="11sp" />
-
+                    android:textSize="11.5sp" />
             </LinearLayout>
 
-            <!-- Flag / Report -->
+            <!-- Report -->
             <LinearLayout
                 android:id="@+id/btn_flag"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:orientation="horizontal"
-                android:gravity="center"
-
                 android:background="?attr/selectableItemBackground"
                 android:clickable="true"
-                android:focusable="true">
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <ImageView
                     android:layout_width="16dp"
                     android:layout_height="16dp"
+                    android:contentDescription="Report post"
                     android:src="@drawable/ic_flag"
-                    app:tint="@color/mp_red"
-                    android:contentDescription="Report post" />
+                    app:tint="@color/mp_red" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
                     android:text="Report"
                     android:textColor="@color/mp_red"
-                    android:textSize="11sp" />
-
+                    android:textSize="11.5sp" />
             </LinearLayout>
-
         </LinearLayout>
-
     </LinearLayout>
-
 </com.google.android.material.card.MaterialCardView>

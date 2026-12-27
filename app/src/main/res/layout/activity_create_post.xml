@@ -1,332 +1,465 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    activity_create_post.xml
-    ────────────────────────
-    Screen — Create New Issue Report
-    Triggered from FAB in feed or bottom sheet.
-    ┌──────────────────────────────────┐
-    │  Toolbar: "Report an Issue"  ✕  │
-    │─────────────────────────────────│
-    │  [NestedScrollView]              │
-    │    Category chips (horizontal)  │
-    │    Issue title input            │
-    │    Description input            │
-    │    Photo picker / Camera button │
-    │    Location picker              │
-    │    Submit button                │
-    └──────────────────────────────────┘
--->
-<androidx.coordinatorlayout.widget.CoordinatorLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/create_post_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_page">
+    android:background="@color/bg_page"
+    android:orientation="vertical">
 
-    <!-- Toolbar -->
-    <com.google.android.material.appbar.AppBarLayout
+    <!-- Clean White Top App Bar -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar_create_post"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/mp_blue"
-        android:elevation="4dp">
+        android:layout_height="56dp"
+        android:background="@color/bg_card"
+        app:navigationContentDescription="Close"
+        app:navigationIcon="@drawable/ic_close"
+        app:navigationIconTint="@color/mp_blue_dark"
+        app:title="@string/create_post_title"
+        app:titleTextColor="@color/mp_blue_dark" />
 
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar_create_post"
-            android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:background="@color/mp_blue"
-            app:title="@string/create_post_title"
-            app:titleTextColor="@android:color/white"
-            app:navigationIcon="@drawable/ic_close"
-            app:navigationIconTint="@android:color/white" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E6EAF2" />
 
-    </com.google.android.material.appbar.AppBarLayout>
-
-    <!-- Scrollable content -->
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:overScrollMode="never">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingHorizontal="16dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="24dp">
 
-            <!-- ── Category selection ── -->
+            <!-- Friendly Intro -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="4dp"
+                android:layout_marginBottom="16dp"
+                android:lineSpacingMultiplier="1.3"
+                android:text="Share a clear photo and details so local teams can find and fix it faster."
+                android:textColor="@color/text_secondary"
+                android:textSize="13.5sp" />
+
+            <!-- ── Card 1: Photo Upload Dropzone ── -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Category"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="8dp"
+                android:letterSpacing="0.06"
+                android:text="PHOTO (OPTIONAL)"
+                android:textColor="@color/text_hint"
+                android:textSize="11sp"
+                android:textStyle="bold" />
 
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/chip_group_category"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:singleSelection="true"
-                app:chipSpacingHorizontal="6dp"
-                android:layout_marginBottom="20dp">
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_road"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="🛣️ Road"
-                    android:textSize="11sp"
-                    app:chipBackgroundColor="@color/bg_card"
-                    app:chipStrokeColor="@color/border"
-                    app:chipStrokeWidth="1dp"
-                    android:checkable="true"
-                    app:checkedIconVisible="true" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_water"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="💧 Water"
-                    android:textSize="11sp"
-                    app:chipBackgroundColor="@color/bg_card"
-                    app:chipStrokeColor="@color/border"
-                    app:chipStrokeWidth="1dp"
-                  android:checkable="true"
-                    app:checkedIconVisible="true" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_light"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="💡 Lights"
-                    android:textSize="11sp"
-                    app:chipBackgroundColor="@color/bg_card"
-                    app:chipStrokeColor="@color/border"
-                    app:chipStrokeWidth="1dp"
-                     android:checkable="true"
-                    app:checkedIconVisible="true" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_garbage"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="🗑️ Garbage"
-                    android:textSize="11sp"
-                    app:chipBackgroundColor="@color/bg_card"
-                    app:chipStrokeColor="@color/border"
-                    app:chipStrokeWidth="1dp"
-                    android:checkable="true"
-                    app:checkedIconVisible="true" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_other"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="❓ Other"
-                    android:textSize="11sp"
-                    app:chipBackgroundColor="@color/bg_card"
-                    app:chipStrokeColor="@color/border"
-                    app:chipStrokeWidth="1dp"
-                    android:checkable="true"
-                    app:checkedIconVisible="true" />
-
-            </com.google.android.material.chip.ChipGroup>
-
-            <!-- ── Issue title input ── -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/til_issue_title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                android:hint="@string/issue_title_hint"
-                style="@style/MuniPulse.TextInput"
-                app:counterEnabled="true"
-                app:counterMaxLength="100">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/et_issue_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:maxLength="100"
-                    android:inputType="text"
-                    android:textSize="14sp" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- ── Issue description input ── -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/til_issue_desc"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                android:hint="@string/issue_desc_hint"
-                style="@style/MuniPulse.TextInput"
-                app:counterEnabled="true"
-                app:counterMaxLength="500">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/et_issue_desc"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:maxLength="500"
-                    android:minLines="4"
-                    android:maxLines="6"
-                    android:inputType="textMultiLine|textCapSentences"
-                    android:textSize="13sp" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- ── Photo section ── -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Photos"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="10dp" />
-
-            <!-- Selected photo preview (shows if photo selected) -->
-            <ImageView
-                android:id="@+id/iv_preview_photo"
-                android:layout_width="match_parent"
-                android:layout_height="200dp"
-                android:scaleType="centerCrop"
-                android:background="@color/bg_page"
-                android:contentDescription="Photo preview"
-                android:visibility="gone"
-                android:layout_marginBottom="10dp"
-                tools:visibility="visible"
-                tools:src="@tools:sample/backgrounds/scenic" />
-
-            <!-- Photo action buttons -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-
-                android:layout_marginBottom="20dp">
-
-                <Button
-                    android:id="@+id/btn_camera"
-                    android:layout_width="0dp"
-                    android:layout_height="44dp"
-                    android:layout_weight="1"
-                    android:text="📷 Camera"
-                    android:textSize="12sp"
-                    style="@style/MuniPulse.Button.Primary" />
-
-                <Button
-                    android:id="@+id/btn_gallery"
-                    android:layout_width="0dp"
-                    android:layout_height="44dp"
-                    android:layout_weight="1"
-                    android:text="🖼️ Gallery"
-                    android:textSize="12sp"
-                    style="@style/MuniPulse.Button.Outline" />
-
-            </LinearLayout>
-
-            <!-- ── Location section ── -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Location"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="10dp" />
-
-            <!-- Location display card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="12dp"
+                android:layout_marginBottom="18dp"
                 app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/border"
-                app:strokeWidth="1dp"
-                android:layout_marginBottom="20dp">
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Photo Preview Container (visible after selection) -->
+                    <FrameLayout
+                        android:id="@+id/layout_photo_preview"
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <ImageView
+                            android:id="@+id/iv_preview_photo"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@color/bg_page"
+                            android:contentDescription="Selected issue photo"
+                            android:scaleType="centerCrop"
+                            tools:src="@tools:sample/backgrounds/scenic" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_remove_photo"
+                            style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="34dp"
+                            android:layout_gravity="top|end"
+                            android:layout_margin="10dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minWidth="0dp"
+                            android:paddingHorizontal="12dp"
+                            android:text="Remove"
+                            android:textAllCaps="false"
+                            android:textColor="@android:color/white"
+                            android:textSize="11.5sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#CC0E1626"
+                            app:cornerRadius="999dp" />
+                    </FrameLayout>
+
+                    <!-- Empty Hint -->
+                    <LinearLayout
+                        android:id="@+id/layout_photo_empty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="16dp"
+                        android:paddingTop="20dp"
+                        android:paddingBottom="10dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_avatar_user"
+                            android:backgroundTint="@color/mp_orange_light"
+                            android:contentDescription="@null"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_attach"
+                            app:tint="@color/mp_orange" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="Attach a clear photo"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Helps crews spot the issue on arrival"
+                            android:textColor="@color/text_hint"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <!-- Camera / Gallery Buttons -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="14dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="14dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_camera"
+                            style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:text="Camera"
+                            android:textAllCaps="false"
+                            android:textColor="@android:color/white"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="@color/mp_blue"
+                            app:cornerRadius="12dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_gallery"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:text="Gallery"
+                            android:textAllCaps="false"
+                            android:textColor="@color/mp_blue_dark"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="12dp"
+                            app:strokeColor="@color/border"
+                            app:strokeWidth="1dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ── Card 2: Category Selector ── -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="8dp"
+                android:letterSpacing="0.06"
+                android:text="CATEGORY"
+                android:textColor="@color/text_hint"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="18dp"
+                app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/border"
+                app:strokeWidth="1dp">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chip_group_category"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="12dp"
+                    app:chipSpacingHorizontal="8dp"
+                    app:chipSpacingVertical="6dp"
+                    app:selectionRequired="false"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_road"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checkable="true"
+                        android:text="Roads"
+                        android:textSize="12.5sp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_water"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checkable="true"
+                        android:text="Water"
+                        android:textSize="12.5sp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_light"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checkable="true"
+                        android:text="Lights"
+                        android:textSize="12.5sp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_garbage"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checkable="true"
+                        android:text="Garbage"
+                        android:textSize="12.5sp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_other"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checkable="true"
+                        android:text="Other"
+                        android:textSize="12.5sp" />
+                </com.google.android.material.chip.ChipGroup>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ── Card 3: Issue Details & Location ── -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="8dp"
+                android:letterSpacing="0.06"
+                android:text="ISSUE DETAILS"
+                android:textColor="@color/text_hint"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/border"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="16dp">
 
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/til_issue_title"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/issue_title_hint"
+                        app:boxBackgroundColor="#F8FAFC"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxStrokeColor="@color/mp_orange"
+                        app:counterEnabled="true"
+                        app:counterMaxLength="100">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/et_issue_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textCapSentences"
+                            android:maxLength="100"
+                            android:maxLines="1"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14.5sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/til_issue_desc"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="@string/issue_desc_hint"
+                        app:boxBackgroundColor="#F8FAFC"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxStrokeColor="@color/mp_orange"
+                        app:counterEnabled="true"
+                        app:counterMaxLength="500">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/et_issue_desc"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="top|start"
+                            android:inputType="textMultiLine|textCapSentences"
+                            android:maxLength="500"
+                            android:maxLines="6"
+                            android:minLines="4"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Inline Location Row -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/bg_comment_input"
+                        android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:gravity="center_vertical">
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="10dp">
 
                         <ImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
-                            android:src="@drawable/ic_location"
-                            app:tint="@color/mp_blue"
                             android:contentDescription="Location"
-                            android:layout_marginEnd="10dp" />
+                            android:src="@drawable/ic_location"
+                            app:tint="@color/mp_orange" />
 
                         <TextView
                             android:id="@+id/tv_current_location"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="10dp"
                             android:layout_weight="1"
-                            android:textColor="@color/text_primary"
-                            android:textSize="13sp"
-                            tools:text="📍 Kothrud, Pune" />
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="Add street or landmark"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13.5sp" />
 
-                        <Button
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_change_location"
+                            style="@style/Widget.MaterialComponents.Button.TextButton"
                             android:layout_width="wrap_content"
-                            android:layout_height="32dp"
-                            android:text="Change"
-                            android:textSize="11sp"
-                            android:paddingStart="12dp"
-                            android:paddingEnd="12dp"
-                            style="@style/MuniPulse.Button.Outline" />
-
+                            android:layout_height="34dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minWidth="0dp"
+                            android:paddingHorizontal="10dp"
+                            android:text="Add"
+                            android:textAllCaps="false"
+                            android:textColor="@color/mp_orange"
+                            android:textSize="12.5sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="11sp"
-                        android:text="Your location will help authorities respond faster" />
-
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ── Terms disclaimer ── -->
+            <!-- Confirmation Checkbox -->
             <com.google.android.material.checkbox.MaterialCheckBox
                 android:id="@+id/checkbox_terms"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="I confirm this report is accurate and not spam"
-                android:textSize="12sp"
-                android:textColor="@color/text_primary"
-                android:layout_marginBottom="16dp" />
-
-            <!-- ── Submit button ── -->
-            <Button
-                android:id="@+id/btn_submit_report"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="@string/btn_submit"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                style="@style/MuniPulse.Button.Primary"
-                android:layout_marginBottom="20dp" />
-
+                android:buttonTint="@color/mp_orange"
+                android:text="I confirm this report is accurate and helpful"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
         </LinearLayout>
-
     </androidx.core.widget.NestedScrollView>
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+    <!-- ── Sticky Bottom Submit Bar ── -->
+    <LinearLayout
+        android:id="@+id/create_post_bottom_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bg_card"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp">
+
+        <ProgressBar
+            android:id="@+id/progress_submit"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_marginBottom="10dp"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/mp_orange"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_submit_report"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/btn_submit"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:textSize="15.5sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/mp_orange"
+            app:cornerRadius="26dp"
+            app:elevation="0dp"
+            app:rippleColor="#D94B2D" />
+    </LinearLayout>
+
+</LinearLayout>

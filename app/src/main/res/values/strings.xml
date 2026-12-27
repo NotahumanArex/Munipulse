@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MuniPulse</string>
+    <string name="splash_tagline">Your city\'s live pulse</string>
+    <string name="splash_tagline_light">Report. Track. Improve together.</string>
+    <string name="login_create_account">New here? <font color="#FF6B4A"><b>Create account</b></font></string>
+    <string name="phone_login_use_email">Prefer email? <font color="#FF6B4A"><b>Back to Log In</b></font></string>
 
     <!-- Navigation -->
     <string name="nav_feed">Feed</string>
@@ -93,8 +97,5 @@
     <string name="messaging">messaging</string>
     <string name="trending">Trending</string>
     <string name="nav_alerts">Messages</string>
-    <string name="nav_map_work">MapWork</string>
-
-    nav_map
-
+    <string name="nav_map_work">Map</string>
 </resources>

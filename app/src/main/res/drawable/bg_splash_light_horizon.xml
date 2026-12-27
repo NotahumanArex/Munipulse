@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="112dp"
+    android:viewportWidth="360"
+    android:viewportHeight="112">
+
+    <!-- Whisper-light navy-tinted skyline horizon silhouette -->
+    <path
+        android:fillColor="#1116243D"
+        android:pathData="M0,112 L0,84 L18,84 L18,68 L36,68 L36,52 L60,44 L60,72 L76,72 L76,58 L98,58 L98,78 L118,78 L118,48 L128,48 L128,36 L132,36 L132,26 L135,26 L135,36 L140,36 L140,48 L150,48 L150,74 L168,74 L168,62 L188,62 L188,80 L204,80 L204,46 L232,54 L232,76 L248,76 L248,66 L272,66 L272,48 L298,48 L298,72 L316,72 L316,58 L342,58 L342,78 L360,78 L360,112 Z" />
+
+    <!-- Subtle repeating coral pulse wave along the bottom horizon -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,96 L18,96 L22,88 L26,102 L30,78 L35,108 L40,86 L44,98 L48,96
+                          L78,96 L82,88 L86,102 L90,78 L95,108 L100,86 L104,98 L108,96
+                          L138,96 L142,88 L146,102 L150,78 L155,108 L160,86 L164,98 L168,96
+                          L198,96 L202,88 L206,102 L210,78 L215,108 L220,86 L224,98 L228,96
+                          L258,96 L262,88 L266,102 L270,78 L275,108 L280,86 L284,98 L288,96
+                          L318,96 L322,88 L326,102 L330,78 L335,108 L340,86 L344,98 L348,96 L360,96"
+        android:strokeWidth="2.0"
+        android:strokeColor="#FFFF6B4A"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

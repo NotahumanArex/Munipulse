@@ -10,9 +10,13 @@ data class Post(
     val title: String = "",
     val description: String = "",
     val category: String = "",
+    val location: String = "",
     val imageUrl: String = "",
     val userId: String = "",
     val status: String = "Pending",
     @ServerTimestamp val timestamp: Date? = null,
-    val adminReply: String? = null
+    val adminReply: String? = null,
+    val likeCount: Long = 0,
+    val likedBy: List<String> = emptyList(),
+    val followers: List<String> = emptyList()
 )

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="360dp"
+    android:height="300dp"
+    android:viewportWidth="360"
+    android:viewportHeight="300">
+
+    <!-- Deep midnight navy diagonal gradient -->
+    <path android:pathData="M0,0 L360,0 L360,300 L0,300 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="360"
+                android:endY="300"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#FF0E1626"
+                    android:offset="0.0" />
+                <item
+                    android:color="#FF15233B"
+                    android:offset="0.55" />
+                <item
+                    android:color="#FF1E3254"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle concentric radar pulse arcs radiating from top-right -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M295,-45 A95,95 0 1,0 390,50"
+        android:strokeWidth="1.4"
+        android:strokeColor="#1FFFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M240,-45 A150,150 0 1,0 390,105"
+        android:strokeWidth="1.2"
+        android:strokeColor="#18FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M180,-45 A210,210 0 1,0 390,165"
+        android:strokeWidth="1.0"
+        android:strokeColor="#12FFFFFF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M120,-45 A270,270 0 1,0 390,225"
+        android:strokeWidth="0.9"
+        android:strokeColor="#0DFFFFFF" />
+</vector>
