@@ -79,7 +79,7 @@
                         android:paddingHorizontal="6dp"
                         android:paddingVertical="2dp"
                         android:textAllCaps="true"
-                        android:textColor="@color/mp_blue"
+                        android:textColor="@color/mp_blue_accent"
                         android:textSize="8.5sp"
                         android:textStyle="bold"
                         tools:text="Citizen" />
@@ -211,7 +211,7 @@
             android:layout_height="1dp"
             android:layout_marginHorizontal="14dp"
             android:layout_marginTop="8dp"
-            android:background="#F0F3F8" />
+            android:background="@color/border" />
 
         <!-- ── Exact Same 4 Action Buttons ── -->
         <LinearLayout

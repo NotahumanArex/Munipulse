@@ -90,7 +90,7 @@
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginVertical="12dp"
-            android:background="#EEF2F6" />
+            android:background="@color/border" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -124,7 +124,7 @@
                 android:padding="10dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_chat"
-                app:tint="@color/mp_blue" />
+                app:tint="@color/mp_blue_accent" />
 
             <ImageButton
                 android:id="@+id/btn_delete"

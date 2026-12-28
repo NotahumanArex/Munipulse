@@ -65,7 +65,7 @@
             app:tabGravity="fill"
             app:tabIndicatorColor="@color/mp_orange"
             app:tabMode="fixed"
-            app:tabSelectedTextColor="@color/mp_blue_dark">
+            app:tabSelectedTextColor="@color/text_primary">
 
             <com.google.android.material.tabs.TabItem
                 android:layout_width="wrap_content"
@@ -168,7 +168,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
-                            android:textColor="@color/mp_blue"
+                            android:textColor="@color/mp_blue_accent"
                             android:textSize="22sp"
                             android:textStyle="bold" />
 

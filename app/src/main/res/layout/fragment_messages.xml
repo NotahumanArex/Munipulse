@@ -49,7 +49,7 @@
             app:tabIndicatorColor="@color/mp_orange"
             app:tabIndicatorHeight="2.5dp"
             app:tabMode="fixed"
-            app:tabSelectedTextColor="@color/mp_blue_dark"
+            app:tabSelectedTextColor="@color/text_primary"
             app:tabTextColor="@color/text_secondary">
 
             <com.google.android.material.tabs.TabItem
@@ -84,7 +84,7 @@
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:boxBackgroundColor="#F3F5F9"
+                app:boxBackgroundColor="@color/gray"
                 app:boxCornerRadiusBottomEnd="24dp"
                 app:boxCornerRadiusBottomStart="24dp"
                 app:boxCornerRadiusTopEnd="24dp"
@@ -114,7 +114,7 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#E6EAF2" />
+            android:background="@color/border" />
     </LinearLayout>
 
     <FrameLayout
@@ -129,7 +129,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingBottom="24dp"
+            android:paddingBottom="112dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_thread" />
 
@@ -140,7 +140,9 @@
             android:layout_gravity="center"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="32dp"
+            android:paddingHorizontal="32dp"
+            android:paddingTop="32dp"
+            android:paddingBottom="112dp"
             android:visibility="visible">
 
             <ImageView

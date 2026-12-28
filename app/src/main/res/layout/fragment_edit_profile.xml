@@ -16,14 +16,14 @@
         android:background="@color/bg_card"
         app:navigationContentDescription="Back"
         app:navigationIcon="@drawable/ic_arrow_back"
-        app:navigationIconTint="@color/mp_blue_dark"
+        app:navigationIconTint="@color/text_primary"
         app:title="Edit Profile"
-        app:titleTextColor="@color/mp_blue_dark" />
+        app:titleTextColor="@color/text_primary" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#E6EAF2" />
+        android:background="@color/border" />
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll_edit_profile"
@@ -349,7 +349,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#EEF2F6" />
+                        android:background="@color/border" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -472,7 +472,7 @@
             android:insetBottom="0dp"
             android:text="Cancel"
             android:textAllCaps="false"
-            android:textColor="@color/mp_blue_dark"
+            android:textColor="@color/text_primary"
             android:textSize="14sp"
             android:textStyle="bold"
             app:cornerRadius="24dp"

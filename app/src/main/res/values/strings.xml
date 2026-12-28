@@ -98,4 +98,5 @@
     <string name="trending">Trending</string>
     <string name="nav_alerts">Messages</string>
     <string name="nav_map_work">Map</string>
+    <string name="nav_report">Report</string>
 </resources>

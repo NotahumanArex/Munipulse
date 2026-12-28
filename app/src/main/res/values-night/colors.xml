@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Brand (Midnight Navy Dark Mode) -->
+    <color name="mp_blue">#2A416B</color>
+    <color name="mp_blue_accent">#7EB4FF</color>
+    <color name="mp_blue_dark">#0E1626</color>
+    <color name="mp_blue_light">#1E2E4A</color>
+
+    <!-- Accent (Pulse Coral) -->
+    <color name="mp_orange">#FF7A5C</color>
+    <color name="mp_orange_light">#3A2220</color>
+
+    <!-- Status Colors (accessible on dark surfaces) -->
+    <color name="mp_green">#4ADE80</color>
+    <color name="mp_green_light">#143025</color>
+    <color name="mp_red">#F87171</color>
+    <color name="mp_red_light">#3B1C1E</color>
+    <color name="mp_yellow">#FBBF24</color>
+    <color name="mp_yellow_light">#342712</color>
+    <color name="black_overlay">#88050A14</color>
+    <color name="bottom_nav_color_selector">#FF7A5C</color>
+
+    <!-- Dark Neutral Surfaces & Text -->
+    <color name="bg_page">#0B1220</color>
+    <color name="bg_card">#141F33</color>
+    <color name="border">#24344F</color>
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#A6B5CB</color>
+    <color name="text_hint">#7185A3</color>
+    <color name="hero_subtitle">#C5D1E5</color>
+
+    <!-- Bottom Nav -->
+    <color name="nav_active">#FF7A5C</color>
+    <color name="nav_inactive">#8FA1BC</color>
+
+    <!-- Status Bar -->
+    <color name="status_bar">#080D18</color>
+    <color name="overlay_white_20">#C5D1E5</color>
+    <color name="purple_500">#818CF8</color>
+    <color name="gray">#1D2B44</color>
+</resources>

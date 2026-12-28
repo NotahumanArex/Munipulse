@@ -16,14 +16,14 @@
         android:background="@color/bg_card"
         app:navigationContentDescription="Close"
         app:navigationIcon="@drawable/ic_close"
-        app:navigationIconTint="@color/mp_blue_dark"
+        app:navigationIconTint="@color/text_primary"
         app:title="@string/create_post_title"
-        app:titleTextColor="@color/mp_blue_dark" />
+        app:titleTextColor="@color/text_primary" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#E6EAF2" />
+        android:background="@color/border" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -191,7 +191,7 @@
                             android:insetBottom="0dp"
                             android:text="Gallery"
                             android:textAllCaps="false"
-                            android:textColor="@color/mp_blue_dark"
+                            android:textColor="@color/text_primary"
                             android:textSize="13sp"
                             android:textStyle="bold"
                             app:cornerRadius="12dp"

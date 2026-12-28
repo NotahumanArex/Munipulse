@@ -16,14 +16,14 @@
         android:background="@color/bg_card"
         app:navigationContentDescription="Back"
         app:navigationIcon="@drawable/ic_arrow_back"
-        app:navigationIconTint="@color/mp_blue_dark"
+        app:navigationIconTint="@color/text_primary"
         app:title="Settings"
-        app:titleTextColor="@color/mp_blue_dark" />
+        app:titleTextColor="@color/text_primary" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#E6EAF2" />
+        android:background="@color/border" />
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll_settings"
@@ -143,8 +143,12 @@
 
                     <!-- Dark Mode -->
                     <LinearLayout
+                        android:id="@+id/row_dark_mode"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingVertical="10dp">
@@ -182,12 +186,16 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#EEF2F6" />
+                        android:background="@color/border" />
 
                     <!-- Push Notifications -->
                     <LinearLayout
+                        android:id="@+id/row_notifications"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingVertical="10dp">
@@ -226,12 +234,16 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#EEF2F6" />
+                        android:background="@color/border" />
 
                     <!-- Official Reply Alerts -->
                     <LinearLayout
+                        android:id="@+id/row_official_alerts"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingVertical="10dp">
@@ -270,7 +282,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#EEF2F6" />
+                        android:background="@color/border" />
 
                     <!-- Nearby Radius -->
                     <LinearLayout
@@ -356,8 +368,12 @@
                     android:paddingVertical="6dp">
 
                     <LinearLayout
+                        android:id="@+id/row_anonymous_default"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingVertical="10dp">
@@ -395,7 +411,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#EEF2F6" />
+                        android:background="@color/border" />
 
                     <LinearLayout
                         android:id="@+id/row_location_settings"
@@ -417,6 +433,15 @@
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
+                        <TextView
+                            android:id="@+id/tv_location_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12.5sp"
+                            tools:text="Allowed" />
+
                         <ImageView
                             android:layout_width="18dp"
                             android:layout_height="18dp"
@@ -427,7 +452,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#EEF2F6" />
+                        android:background="@color/border" />
 
                     <LinearLayout
                         android:id="@+id/row_clear_cache"
@@ -448,6 +473,15 @@
                             android:textColor="@color/text_primary"
                             android:textSize="14sp"
                             android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_cache_size"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12.5sp"
+                            tools:text="0 KB" />
 
                         <ImageView
                             android:layout_width="18dp"
@@ -517,7 +551,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#EEF2F6" />
+                        android:background="@color/border" />
 
                     <LinearLayout
                         android:id="@+id/row_privacy"
@@ -549,7 +583,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#EEF2F6" />
+                        android:background="@color/border" />
 
                     <LinearLayout
                         android:id="@+id/row_feedback"
@@ -581,11 +615,15 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#EEF2F6" />
+                        android:background="@color/border" />
 
                     <LinearLayout
+                        android:id="@+id/row_app_version"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingVertical="13dp">

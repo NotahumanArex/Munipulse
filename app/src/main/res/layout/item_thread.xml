@@ -110,6 +110,6 @@
             android:layout_height="1dp"
             android:layout_gravity="bottom"
             android:layout_marginStart="78dp"
-            android:background="#EEF2F6" />
+            android:background="@color/border" />
     </FrameLayout>
 </com.google.android.material.card.MaterialCardView>

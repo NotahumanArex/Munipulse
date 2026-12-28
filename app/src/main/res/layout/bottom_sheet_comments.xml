@@ -83,7 +83,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#E8ECF4" />
+        android:background="@color/border" />
 
     <!-- Comments List + Empty State -->
     <FrameLayout
@@ -141,7 +141,43 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#E8ECF4" />
+        android:background="@color/border" />
+
+    <!-- Replying-to Indicator Banner -->
+    <LinearLayout
+        android:id="@+id/layout_reply_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bg_page"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="8dp"
+        android:paddingVertical="6dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/tv_replying_to"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            tools:text="Replying to @Citizen" />
+
+        <ImageButton
+            android:id="@+id/btn_cancel_reply"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Cancel reply"
+            android:padding="6dp"
+            android:src="@drawable/ic_close"
+            app:tint="@color/text_secondary" />
+    </LinearLayout>
 
     <LinearLayout
         android:id="@+id/layout_comment_composer"

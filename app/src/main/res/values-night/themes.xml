@@ -1,7 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Munipulse" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    <style name="Theme.MuniPulse" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/mp_blue</item>
+        <item name="colorPrimaryVariant">@color/mp_blue_dark</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mp_orange</item>
+        <item name="colorOnSecondary">@android:color/white</item>
+
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:colorBackground">@color/bg_page</item>
+        <item name="android:windowBackground">@color/bg_page</item>
+
+        <item name="android:statusBarColor">@color/status_bar</item>
+        <item name="android:navigationBarColor">@color/bg_card</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="Theme.MuniPulse.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#F4F6FA</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_munipulse_logo_splash</item>
+        <item name="windowSplashScreenIconBackgroundColor">#F4F6FA</item>
+        <item name="postSplashScreenTheme">@style/Theme.MuniPulse.FullScreen</item>
+    </style>
+
+    <style name="Theme.MuniPulse.Splash" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:windowBackground">#F4F6FA</item>
+        <item name="android:colorBackground">#F4F6FA</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:statusBarColor">#F4F6FA</item>
+        <item name="android:navigationBarColor">#F4F6FA</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">#F4F6FA</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@drawable/ic_munipulse_logo_splash</item>
+    </style>
+
+    <style name="Theme.MuniPulse.Auth" parent="Theme.MuniPulse">
+        <item name="android:windowBackground">@color/bg_page</item>
+        <item name="android:statusBarColor">@color/bg_page</item>
+        <item name="android:navigationBarColor">@color/bg_page</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Theme.MuniPulse.Login" parent="Theme.MuniPulse">
+        <item name="android:windowBackground">@color/mp_blue_dark</item>
+        <item name="android:statusBarColor">@color/mp_blue_dark</item>
+        <item name="android:navigationBarColor">@color/bg_card</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
 </resources>

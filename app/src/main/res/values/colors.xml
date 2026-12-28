@@ -2,6 +2,7 @@
 <resources>
     <!-- Primary Brand (City Skyline Pulse: Midnight Navy + Coral) -->
     <color name="mp_blue">#16243D</color>
+    <color name="mp_blue_accent">#16243D</color>
     <color name="mp_blue_dark">#0E1626</color>
     <color name="mp_blue_light">#E8EDF5</color>
 

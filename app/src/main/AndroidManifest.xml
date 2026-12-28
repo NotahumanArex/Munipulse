@@ -13,8 +13,8 @@
         android:theme="@style/Theme.MuniPulse">
 
         <activity
-            android:name=".SplashActivity"
-            android:theme="@style/Theme.MuniPulse.Splash"
+            android:name=".MainActivity"
+            android:theme="@style/Theme.MuniPulse.Starting"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -23,26 +23,26 @@
         </activity>
 
         <activity
-            android:name="com.munipulse.app.ui.auth.LoginActivity"
+            android:name=".SplashActivity"
+            android:theme="@style/Theme.MuniPulse.Splash"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.auth.LoginActivity"
             android:theme="@style/Theme.MuniPulse.Login"
             android:windowSoftInputMode="adjustResize"
             android:exported="false" />
 
         <activity
-            android:name=".auth.RegisterActivity"
+            android:name=".ui.auth.RegisterActivity"
             android:theme="@style/Theme.MuniPulse.Auth"
             android:windowSoftInputMode="adjustResize"
             android:exported="false" />
 
         <activity
-            android:name=".auth.PhoneLoginActivity"
+            android:name=".ui.auth.PhoneLoginActivity"
             android:theme="@style/Theme.MuniPulse.Login"
             android:windowSoftInputMode="adjustResize"
-            android:exported="false" />
-
-        <activity
-            android:name=".MainActivity"
-            android:theme="@style/Theme.MuniPulse.FullScreen"
             android:exported="false" />
 
         <activity
